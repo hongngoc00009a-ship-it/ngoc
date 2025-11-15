@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Chúc mừng 20/11 - PECREW</title>
+<style>
+    body {
+        font-family: "Segoe UI", Arial, sans-serif;
+        background: linear-gradient(135deg, #ffd1dc, #ffe6f7);
+        text-align: center;
+        padding: 40px;
+        animation: fadeIn 2s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to   { opacity: 1; }
+    }
+
+    .card {
+        background: white;
+        padding: 30px;
+        border-radius: 20px;
+        width: 70%;
+        margin: auto;
+        box-shadow: 0 0 20px rgba(0,0,0,0.2);
+        animation: cardFloat 5s infinite ease-in-out;
+    }
+
+    @keyframes cardFloat {
+        0%   { transform: translateY(0); }
+        50%  { transform: translateY(-8px); }
+        100% { transform: translateY(0); }
+    }
+
+    .title {
+        font-size: 32px;
+        font-weight: bold;
+        color: #d6336c;
+        margin-bottom: 10px;
+        text-shadow: 0 0 10px pink;
+    }
+
+    .subtitle {
+        font-size: 20px;
+        color: #444;
+        margin-top: 10px;
+        font-style: italic;
+    }
+
+    .flower {
+        font-size: 45px;
+        animation: spin 4s infinite linear;
+    }
+
+    @keyframes spin {
+        0%   { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+
+    #typing {
+        font-size: 22px;
+        margin-top: 20px;
+        font-weight: 500;
+        min-height: 150px;
+        color: #222;
+    }
+
+    .footer {
+        margin-top: 25px;
+        font-size: 18px;
+        font-weight: bold;
+        color: #d6336c;
+    }
+</style>
+</head>
+<body>
+
+<div class="flower">🌸</div>
+
+<div class="card">
+    <div class="title">🎉 CHÚC MỪNG NGÀY NHÀ GIÁO VIỆT NAM 20/11 🎉</div>
+    <div class="subtitle">Trường Cao Đẳng FPT Hà Nội – Bộ Môn Kinh Tế</div>
+
+    <div id="typing"></div>
+
+    <div class="footer">💛 Người gửi: Câu lạc bộ PECREW 💛</div>
+</div>
+
+<script>
+// ===============================
+// HIỆU ỨNG CHỮ CHẠY TỪNG CHỮ
+// ===============================
+const messages = [
+    "Kính chúc Quý Thầy Cô bộ môn Kinh Tế luôn mạnh khỏe, hạnh phúc và tràn đầy nhiệt huyết.",
+    "Cảm ơn Thầy Cô đã luôn tận tâm, truyền đạt tri thức và dẫn dắt chúng em trên con đường học tập.",
+    "Tri thức Thầy Cô trao là hành trang quý giá giúp chúng em tự tin vững bước tương lai.",
+    "Xin gửi lời tri ân sâu sắc đến những người lái đò thầm lặng của Trường Cao Đẳng FPT Hà Nội.",
+    "Câu lạc bộ PECREW kính chúc Thầy Cô luôn thành công, hạnh phúc và đạt nhiều thành tựu trong giáo dục."
+];
+
+let index = 0;
+let charIndex = 0;
+let speed = 45; // tốc độ gõ chữ
+
+function typeEffect() {
+    let display = document.getElementById("typing");
+
+    if (charIndex < messages[index].length) {
+        display.innerHTML += messages[index].charAt(charIndex);
+        charIndex++;
+        setTimeout(typeEffect, speed);
+    } else {
+        setTimeout(() => {
+            // reset để gõ câu tiếp theo
+            charIndex = 0;
+            index++;
+            display.innerHTML = "";
+            if (index < messages.length) {
+                typeEffect();
+            }
+        }, 1500);
+    }
+}
+
+typeEffect();
+</script>
+
+</body>
+</html
